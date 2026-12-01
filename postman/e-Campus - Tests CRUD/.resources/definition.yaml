@@ -1,0 +1,10 @@
+$kind: collection
+description: Collection de validation CRUD. Elle cree des enregistrements de test, recupere les IDs, teste GET/POST/PUT/PATCH/DELETE et supprime uniquement ces donnees de test. Lance la collection complete avec le Runner, dans l ordre.
+variables:
+  baseUrl: http://localhost:8081
+  matiereId: ""
+  etudiantId: ""
+  enseignantId: ""
+  noteId: ""
+  codeMatiere: ""
+  adresseMailTest: ""
