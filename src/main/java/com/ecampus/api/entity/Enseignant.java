@@ -1,5 +1,7 @@
 package com.ecampus.api.entity;
 
+import lombok.Getter;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,6 +16,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "enseignant")
+@Getter
 public class Enseignant {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -40,12 +43,6 @@ public class Enseignant {
         this.nom = nom;
         this.adresseMail = adresseMail;
     }
-
-    public Integer getId() { return id; }
-    public String getPrenom() { return prenom; }
-    public String getNom() { return nom; }
-    public String getAdresseMail() { return adresseMail; }
-    public Set<Matiere> getMatieres() { return matieres; }
     public void setPrenom(String prenom) { this.prenom = prenom; }
     public void setNom(String nom) { this.nom = nom; }
     public void setAdresseMail(String adresseMail) { this.adresseMail = adresseMail; }
