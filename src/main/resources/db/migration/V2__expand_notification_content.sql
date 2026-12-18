@@ -1,0 +1,2 @@
+ALTER TABLE notification
+    ALTER COLUMN contenu TYPE VARCHAR(5000);

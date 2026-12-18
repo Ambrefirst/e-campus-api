@@ -1,5 +1,22 @@
+# Build Maven
 target/
+
+# IDE
 .idea/
 *.iml
+.vscode/
 
+# Secrets et environnement local
 .env
+.env.*
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Artefacts générés par Postman (les exports canoniques sont dans postman/*.json)
+postman/.postman/
+postman/postman/
