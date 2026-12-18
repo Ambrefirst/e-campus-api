@@ -91,8 +91,8 @@ La maquette contient des annotations devenues fausses pour ce dépôt :
 
 Dépôt GitHub : [`Ambrefirst/e-campus-ui`](https://github.com/Ambrefirst/e-campus-ui) (dossier local conservé : `C:\Users\AMBER\SDDI4Cours\Dev.NativeAndroid_proj\e_campus_ui`).
 
-- 12 fichiers Dart : `main.dart`, `models.dart`, `state.dart`, `theme.dart` et 7 écrans (`login`, `main_shell`, `home`, `courses`, `course_detail`, `calendar`, `community`, `profile`).
-- `flutter analyze` : **aucun problème relevé**.
+- 12 fichiers Dart : `main.dart`, `models.dart`, `state.dart`, `theme.dart` et 8 écrans (`login`, `main_shell`, `home`, `courses`, `course_detail`, `calendar`, `community`, `profile`).
+- `flutter analyze` : **aucun problème relevé** (Flutter 3.41.1, Dart 3.11.0) ; `flutter test` : **2 tests widget OK** (écran de connexion, puis accueil simulé) ; CI GitHub Actions verte.
 - **Tout est encore mocké** : aucune dépendance HTTP, authentification simulée par sous-chaîne dans l'email, données statiques dans `AppState`, rafraîchissement et uploads simulés.
 - Points forts à conserver : identité visuelle cohérente (papier chaud, bordeaux, or, verre), coque mobile/desktop, navigation sociale, onglets de cours, calendrier filtrable, édition du profil, double-tap cœur, panneau de recherche et notifications.
 - Problèmes concrets relevés (détail et priorités dans `e-campus-ui/docs/AUDIT_UI.md`) :
@@ -105,7 +105,8 @@ Dépôt GitHub : [`Ambrefirst/e-campus-ui`](https://github.com/Ambrefirst/e-camp
   - mode sombre partiel (les cartes et textes restent clairs) ;
   - bascule de rôle locale sur desktop (contournement de permissions) et aucune interface Administration ;
   - polices `Georgia`/`Segoe UI` non embarquées, tailles 7–11 px nombreuses, contrastes et zones tactiles à revoir ;
-  - test widget de départ incohérent avec l'état déconnecté (à corriger dans le lot 0).
+  - test widget de départ incohérent avec l'état déconnecté (corrigé au lot 0) et débordements horizontaux connexion/accueil (corrigés au lot 0, raccourcis de cours rendus défilables) ;
+  - migration SDK à planifier : Flutter ≥ 3.47 déprécie `package:flutter/material.dart` au profit de `package:material_ui/material_ui.dart` ; la CI épingle donc Flutter 3.41.1.
 
 ---
 

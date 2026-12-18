@@ -57,12 +57,12 @@ eCampus est une **application de gestion scolaire augmentée d'une couche social
 
 - Prototype Flutter Material 3, `provider`, 12 fichiers Dart, `flutter analyze` propre.
 - Interface mobile + desktop, 5 sections (Accueil, Cours, Agenda, Communauté, Profil), login simulé.
-- **100 % mocké** : pas de client HTTP, pas de stockage sécurisé, pas de routing déclaratif, pas de tests fiables, état unique `AppState` mêlant données et navigation.
+- **100 % mocké** : pas de client HTTP, pas de stockage sécurisé, pas de routing déclaratif, état unique `AppState` mêlant données et navigation. Deux tests widget de base passent (écran de connexion, puis accueil étudiant simulé) ; la couverture réelle reste à construire.
 
 ### 2.3 GitHub
 
-- `Ambrefirst/e-campus-api` : dépôt public existant, branche `main` initiale, branche distante `copilot/etat-appli` (1 test unitaire). Travail propre poussé sur une branche dédiée + Pull Request.
-- `Ambrefirst/e-campus-ui` : nouveau dépôt public créé pour le client Flutter (dossier local `e_campus_ui` conservé pour ne pas casser l'IDE local).
+- `Ambrefirst/e-campus-api` : dépôt public. Travail propre poussé sur la branche `chore/assainir-api-et-docs` (3 commits) et PR [#2](https://github.com/Ambrefirst/e-campus-api/pull/2) ouverte ; `main` et `copilot/etat-appli` intactes. CI verte (run `50328357280`).
+- `Ambrefirst/e-campus-ui` : dépôt public créé et poussé sur `main` (commits `454ba8d` → `bd93004`) ; CI verte sur Flutter 3.41.1 (run `50329332790`). Dossier local `e_campus_ui` conservé pour ne pas casser l'IDE local.
 - Gouvernance : `CONTRIBUTING.md`, modèles de PR, workflows CI, `CHANGELOG.md` dans chaque dépôt.
 
 ---
@@ -144,18 +144,18 @@ Règles complémentaires :
 
 ## 4. Lots de travail priorisés
 
-### Lot 0 — Assainissement, documentation, GitHub et CI (Fait / à finaliser)
+### Lot 0 — Assainissement, documentation, GitHub et CI (Fait — 18/12/2026)
 
 | ID | Tâche | Statut | Taille | Critère d'acceptation |
 |---|---|---|---|---|
 | GIT-01 | Nettoyer l'index Git de l'API, supprimer les artefacts Postman générés, ignorer `.env`, logs et dossiers Postman locaux | Fait | S | `git status` propre après commit ; seuls les exports Postman canoniques restent |
-| GIT-02 | Créer le dépôt `e-campus-ui`, initialiser Git proprement, README réel, `.gitignore` vérifié | Fait | S | Dépôt poussé, aucun `build/`, `.dart_tool/`, `.idea/`, log |
+| GIT-02 | Créer le dépôt `e-campus-ui`, initialiser Git proprement, README réel, `.gitignore` vérifié | Fait | S | Dépôt public poussé sur `main`, CI verte, aucun `build/`, `.dart_tool/`, `.idea/` ni log versionné |
 | DOC-01 | Rédiger `RESUME_API_ET_UI.md`, `docs/PLAN_ACTION.md`, `README`, `CONTRIBUTING`, `CHANGELOG` | Fait | M | Documents relus, liens valides, statuts explicites |
 | DOC-02 | Créer `docs/AUDIT_UI.md`, `docs/DESIGN_SYSTEM.md`, `docs/API_MAPPING.md` côté UI | Fait | M | Chaque écran Flutter a un constat, une priorité et une action |
-| CI-01 | Workflow GitHub Actions API (`mvn test`, Java 21) | Fait | S | Workflow présent ; premier run à vérifier sur GitHub |
-| CI-02 | Workflow GitHub Actions UI (`flutter analyze`, `flutter test`) | Fait | S | Workflow présent ; premier run à vérifier sur GitHub |
-| QA-01 | Réparer le test widget Flutter de départ | Fait | S | Le test pompe l'app avec `Provider` et vérifie l'écran de connexion ou l'accueil connecté |
-| GIT-03 | Ouvrir une PR propre pour l'API, sans écraser `main` ni `copilot/etat-appli` | Fait | S | PR lisible avec résumé, tests et checklist |
+| CI-01 | Workflow GitHub Actions API (`mvn test`, Java 21) | Fait | S | Workflow présent et vert sur la PR #2 (run `50328357280`) |
+| CI-02 | Workflow GitHub Actions UI (`flutter analyze`, `flutter test`) | Fait | S | Workflow épinglé sur Flutter 3.41.1 (Dart 3.11), vert sur `main` (run `50329332790`) |
+| QA-01 | Réparer le test widget Flutter de départ | Fait | S | 2 tests widget passent : écran de connexion déconnecté, puis accueil étudiant après connexion simulée |
+| GIT-03 | Ouvrir une PR propre pour l'API, sans écraser `main` ni `copilot/etat-appli` | Fait | S | PR #2 ouverte avec résumé, tests et checklist ; `main` et `copilot/etat-appli` intactes |
 | ENV-01 | `.env.example`, `docker-compose.yml` (PostgreSQL + API), script de seed de démo séparé | À faire | M | Un nouveau développeur démarre l'API en < 10 min |
 | API-001 | Publier un contrat OpenAPI/Swagger ou un document d'endpoints synchronisé | À faire | M | Contrat accessible et à jour |
 | QA-02 | Ajouter tests d'intégration API (PostgreSQL réel ou Testcontainers) | À faire | L | Auth + parcours étudiant/enseignant/admin couverts |
@@ -398,8 +398,8 @@ Chaque fin de sprint : `mvn test` vert, `flutter analyze` + tests verts, doc/CHA
 
 ## 10. Prochaines actions concrètes (ordre conseillé)
 
-1. Fusionner la PR de nettoyage/documentation API et vérifier le premier run CI.
-2. Vérifier le run CI du dépôt `e-campus-ui` et le test widget corrigé.
+1. Relire et fusionner la PR [#2](https://github.com/Ambrefirst/e-campus-api/pull/2) de l'API (CI verte) puis vérifier l'état de `main`.
+2. Le dépôt `e-campus-ui` est initialisé et sa CI est verte ; démarrer `UI-101`/`UI-102` dès que `API-101`/`API-102` sont disponibles.
 3. Lancer **API-101 + API-102** (auth email/refresh, `/auth/me` enrichi, erreurs normalisées, fuseau).
 4. En parallèle, préparer `docs/API_MAPPING.md` et le squelette Flutter (`UI-101`) pour brancher l'auth dès que API-101 est prêt.
 5. Enchaîner API-103/104/105/106/107 puis UI-103 à UI-107.
